@@ -1,0 +1,52 @@
+$navy: #0f172a;
+$slate: #64748b;
+$blue-primary: #1e40af;
+$error: #b91c1c;
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8fafc; // Fondo gris muy claro y serio
+}
+
+.login-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 4px; // Bordes menos redondeados para mayor seriedad
+}
+
+.login-header {
+  text-align: left;
+  margin-bottom: 30px;
+  border-left: 4px solid $blue-primary;
+  padding-left: 15px;
+  h1 { font-size: 1.5rem; color: $navy; margin: 0; font-weight: 600; }
+  p { color: $slate; font-size: 0.875rem; margin-top: 5px; }
+}
+
+.form-group {
+  margin-bottom: 20px;
+  label { display: block; font-size: 0.85rem; color: $navy; font-weight: 500; margin-bottom: 6px; }
+  input {
+    width: 100%; padding: 10px; border: 1px solid #cbd5e1;
+    border-radius: 2px; font-size: 0.95rem; box-sizing: border-box;
+    &:focus { border-color: $blue-primary; outline: none; }
+    &.input-error { border-color: $error; }
+  }
+}
+
+.btn-login {
+  width: 100%; padding: 12px; background: $navy; color: white;
+  border: none; border-radius: 2px; font-weight: 500; cursor: pointer;
+  transition: background 0.2s;
+  &:hover:not(:disabled) { background: $blue-primary; }
+  &:disabled { opacity: 0.5; }
+}
+
+.btn-toggle { background: none; border: none; color: $blue-primary; font-size: 0.75rem; cursor: pointer; font-weight: 600; }
+.alert-error { color: $error; background: #fef2f2; padding: 10px; font-size: 0.85rem; margin-bottom: 15px; border: 1px solid #fee2e2; }

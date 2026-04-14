@@ -1,0 +1,83 @@
+<div class="admin-layout">
+  <nav class="sidebar">
+    <div class="brand">SISTEMA CORE</div>
+    <ul class="nav-links">
+      <li class="active">Usuarios</li>
+    </ul>
+    <div class="logout-zone">
+      <button (click)="cerrarSesion()">Cerrar Sesión</button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="alert-success" *ngIf="exitoMsg" style="color: green; padding: 10px; border: 1px solid green; margin-bottom: 10px;">
+      {{ exitoMsg }}
+    </div>
+    <div class="alert-error" *ngIf="errorMsg" style="color: red; padding: 10px; border: 1px solid red; margin-bottom: 10px;">
+      {{ errorMsg }}
+    </div>
+    
+    <header class="content-header">
+      <div>
+        <h2>Gestión de Cuentas</h2>
+        <p>Sesión activa: {{ usuarioActual?.username }}</p>
+      </div>
+      <button class="btn-primary" (click)="abrirAgregar()">Nuevo Registro</button>
+    </header>
+
+    <section class="table-section">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Identificador</th>
+            <th>Usuario</th>
+            <th>Referencia</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of usuarios">
+            <td>#{{ u.login_id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.lduser || 'N/A' }}</td>
+            <td>
+              <button class="btn-text" (click)="abrirEditar(u)">Modificar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="modal-overlay" *ngIf="mostrarModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>{{ modoEdicion ? 'Modificar Usuario' : 'Nuevo Usuario' }}</h2>
+      </div>
+
+      <form [formGroup]="usuarioForm" (ngSubmit)="guardar()">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" formControlName="username">
+        </div>
+        <div class="form-group" *ngIf="!modoEdicion">
+          <label>Password</label>
+          <input type="password" formControlName="password">
+        </div>
+        <div class="form-group">
+          <label>Referencia (lduser)</label>
+          <input type="number" formControlName="lduser">
+        </div>
+
+
+        <form [formGroup]="usuarioForm" (ngSubmit)="guardar()">
+          
+        </form>
+        <div class="modal-acciones">
+          <button type="button" class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-primary" [disabled]="usuarioForm.invalid">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
